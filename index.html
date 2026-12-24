@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code mods by tomikcz987: Colored Text and task-progress</title>
+<meta name="description" content="Two free, open source mods for Claude Code: Colored Text adds color to Claude's replies, task-progress shows a progress bar while Claude works.">
+<link rel="canonical" href="https://tomikcz987.github.io/">
+<link rel="icon" href="images/colored-text-icon.png">
+<meta name="theme-color" content="#232627">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code mods by tomikcz987">
+<meta property="og:description" content="Colored replies and a progress bar for Claude Code. Free and open source.">
+<meta property="og:url" content="https://tomikcz987.github.io/">
+<meta property="og:image" content="https://tomikcz987.github.io/images/screenshot-christmas.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: dark; --bg: #232627; --text: #eceeee; --dim: #a9b0b2; --line: #3d4345; --blue: #7cc7ff; --code: #181a1b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+main, footer { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+header { padding: 64px 0 40px; }
+h1, h2 { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); }
+header p { max-width: 58ch; margin: 16px 0 0; color: var(--dim); font-size: 1.1rem; }
+article { border-top: 1px solid var(--line); padding: 48px 0 56px; }
+.name { display: flex; align-items: center; gap: 18px; }
+.name img { width: 72px; height: 72px; flex: none; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); }
+.about { max-width: 66ch; }
+ul { padding-left: 1.2em; }
+li { margin: 6px 0; }
+.red { color: #ff7b8c; } .yellow { color: #ffc83d; } .green { color: #5fcb78; } .blue { color: var(--blue); }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.button { display: inline-block; margin: 8px 0 4px; padding: 10px 18px; border-radius: 6px; background: var(--text); color: #1b1d1e; font-weight: 600; text-decoration: none; }
+.button:hover { background: #fff; }
+figure { margin: 32px 0 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { margin-top: 8px; color: var(--dim); font-size: .92rem; }
+pre { margin: 12px 0; padding: 14px 16px; background: var(--code); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font: .9rem/1.5 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+h3 { margin: 0 0 12px; font-size: 1.15rem; }
+.looks { max-width: 674px; margin-top: 40px; }
+.looks dl { margin: 0; border-top: 1px solid var(--line); }
+.looks dl div { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.looks dt { flex: 0 0 200px; color: var(--dim); }
+.looks dd { margin: 0; white-space: pre; color: #e08562; font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; }
+#pacman, #spin { display: inline-block; width: 12ch; }
+#spin { width: 2ch; }
+@media (max-width: 560px) { .looks dt { flex-basis: 100%; } }
+.looks p { color: var(--dim); font-size: .92rem; }
+footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 56px; color: var(--dim); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>My projects</h1>
+<p>I'm tomikcz987 and I make small mods for Claude Code, the coding agent from Anthropic. There are two so far, both free and open source.</p>
+</header>
+
+<article id="colored-text">
+<div class="name"><img src="images/colored-text-icon.png" alt="" width="144" height="144"><h2>Colored Text for Claude Code</h2></div>
+<div class="about">
+<p>Claude Code writes its replies in one color, so the important line is easy to miss. This mod adds colors to them:</p>
+<ul>
+<li><span class="red">errors in red</span>, <span class="yellow">warnings in yellow</span>, <span class="green">good results in green</span> and <span class="blue">key terms in light blue</span></li>
+<li>any RGB color, for example the name of a wire in its real color</li>
+<li>a rainbow mode, just for fun</li>
+<li>a <code>/colors</code> menu with a live preview</li>
+</ul>
+<p>Works in the terminal, the VS Code extension and local sessions in the Claude desktop app. Tested on Linux.</p>
+<pre>/plugin install colored-text --marketplace tomikcz987/claude-colored-text</pre>
+<a class="button" href="https://github.com/tomikcz987/claude-colored-text">Colored Text on GitHub</a>
+</div>
+<figure><img src="images/screenshot-christmas.png" width="1011" height="515" alt="A Christmas tree with presents and a fireplace, drawn with colored text in a Claude Code reply"><figcaption>Not an image file: Claude drew this in the terminal as colored text.</figcaption></figure>
+<figure><img src="images/colored-text-terminal.png" width="730" height="370" loading="lazy" alt="A Claude Code reply in the terminal with green, yellow and red status lines"><figcaption>An ordinary reply in the terminal.</figcaption></figure>
+<figure><img src="images/screenshot-rainbow.png" width="1139" height="205" loading="lazy" alt="A Claude Code reply painted as a rainbow"><figcaption>Rainbow mode.</figcaption></figure>
+</article>
+
+<article id="task-progress">
+<div class="name"><img src="images/task-progress-icon.png" alt="" width="144" height="144"><h2>task-progress for Claude Code</h2></div>
+<div class="about">
+<p>Shows how far Claude Code is with a larger task, right in the line it draws while it works:</p>
+<ul>
+<li>a progress bar with the current step, its name and its time</li>
+<li>the bar stays in the chat, so you can see whether the task was finished</li>
+<li>eight looks, from plain blocks to pacman</li>
+<li>a <code>/progress</code> menu with a live preview</li>
+</ul>
+<p>Made for the terminal, also shows in the Claude desktop app. Tested on Linux.</p>
+<pre>/plugin install task-progress --marketplace tomikcz987/claude-task-progress</pre>
+<a class="button" href="https://github.com/tomikcz987/claude-task-progress">task-progress on GitHub</a>
+</div>
+<figure><img src="images/task-progress-terminal.png" width="674" height="106" loading="lazy" alt="Claude Code in the terminal with a half-full progress bar: 3/5, 50%, Run the tests"><figcaption>The bar in the terminal.</figcaption></figure>
+<section class="looks">
+<h3>Eight looks to choose from</h3>
+<dl>
+<div><dt>Blocks (default)</dt><dd><span class="bar">▕█████░░░░░▏</span> 3/5</dd></div>
+<div><dt>Thin line</dt><dd><span class="bar">━━━━━─────</span> 3/5</dd></div>
+<div><dt>One square per step</dt><dd><span class="bar">■ ■ ◧ □ □</span> 3/5</dd></div>
+<div><dt>One dot per step</dt><dd><span class="bar">●●◐○○</span> 3/5</dd></div>
+<div><dt>Plain characters</dt><dd><span class="bar">[#####-----]</span> 3/5</dd></div>
+<div><dt>Pacman</dt><dd><span class="bar" id="pacman">▕     ᗧ····▏</span> 3/5</dd></div>
+<div><dt>Spinning dots</dt><dd><span class="bar" id="spin">⢎⡱</span> 3/5</dd></div>
+<div><dt>No bar</dt><dd><span class="bar"></span>3/5</dd></div>
+</dl>
+<p>Here Claude is on step 3 of 5. The counter can show the step, the percentage (50%), both or nothing.</p>
+</section>
+<figure><img src="images/task-progress-settings.png" width="480" height="500" loading="lazy" alt="The settings of task-progress in the Claude desktop app, with a preview of the bar"><figcaption>The settings in the desktop app.</figcaption></figure>
+</article>
+</main>
+<footer>
+<p>Found a bug or have an idea? Open an issue in the project's repository on <a href="https://github.com/tomikcz987">GitHub</a>. If a mod helps you, a star helps others find it.</p>
+<p>These are independent projects, not made by Anthropic.</p>
+</footer>
+<script>
+// Only these two move in the mod, too, and at the same pace.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const spin = ['⢎ ', '⠎⠁', '⠊⠑', '⠈⠱', ' ⡱', '⢀⡰', '⢄⡠', '⢆⡀']
+  let n = 0
+  setInterval(() => {
+    n++
+    document.getElementById('spin').textContent = spin[n % 8]
+    document.getElementById('pacman').textContent = '▕     ' + (n % 4 < 2 ? 'ᗧ' : '●') + '····▏'
+  }, 500)
+}
+</script>
+</body>
+</html>
